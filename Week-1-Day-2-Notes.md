@@ -217,3 +217,27 @@ Yanlış veri tespiti ve düzeltme
 * Veri giriş hataları
 * Veri dönüştürme veya birleştirme sırasında oluşan sorunlar.
 * Yanlış veriler, analiz sonuçlarını ve model perfomansını olumsuz etkiler.
+
+Veri tiplerinin doğrulupunu kontrol etme
+* Amaç: sütunların veri tiplerini beklenenlerle eşleşip eşleşmediğini kontrol etmek
+* Yöntemler:
+  * df.info() datagrame deki sütunların veri tiplerini gösteriri
+  * df.dtypes() Her sütunun veri tipini dönüdürür
+  * pd.to_numeric() bir sğtunu sauyısal bir ütre dönüştürmeye çalısır ( hata durumunda error parametristle ne yapılacağını belirtebilirsiniz.)
+  * astype() bir sütunun veri tipini değiştirir.
+* örnek "yaş" sütunun sayısal olması gerekirken, metin türünde olması
+
+# Aykırı değer tespiti ve eleme
+* Aykırı değerler: Veri setibib genelinden önemli ölçüde farklı olan gözlemler
+* Neden Önemli?
+  * İstatisksel analizleri etkieleyebilri ( portalama sandart sapma )
+  * Model perfomansını düşürebilir.
+  * yöntemler:
+    * Görselleştirme
+      * Kutu grafikleri ( sns.boxplot() )
+      * Histogramlar ( sns.histplot() )
+      * Saçılım grafikleri ( sns.scatterplot() )
+    * İstatksel yönetemler
+      * Z-Score bir değerin ortalamadan kaç sranart sapma uzakrta olduğunu ölçer
+      * IQR ( çeyrekler arası aralık) verinin orta yüzde ellisini kapsayan aralık
+  * Eleme aykırı değerleri veri setinden çıkarmak
