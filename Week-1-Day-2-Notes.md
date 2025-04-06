@@ -144,7 +144,7 @@ Kullanılan Araçlar ve Kütüphaneler
 * Scikit-learn: makine öğrenimi ve veri ön işleme için geniş bir kütüphane
 * Missingno: eksik verileri görselleştirmek ve analiz etmek için kullanılır
 
-# Eksik veri tespiti 
+## Eksik veri tespiti 
 * bir veri seitnden gözlemlerde belirli sutunlerşn değelerini mamasıdır
 * "Nan" not a bumver oalrak gösterilir
 * Neden önemli?
@@ -162,7 +162,7 @@ Missingno Kütüphanesi
 * msno.heatmap() ile eksik verilerin korelasyonunu gösterir
 * msno.dendrogram() ile eksik verilerin hiyerarşik yapısını gösterir
 
-# Eksik veri doldurma teknileri
+## Eksik veri doldurma teknileri
 * Eksik veri veri analizini ve modellemeyi olumsuz etkileyebilir
 * doldurma veri kaybını en aza inderek analiz doğruluğunu artılabilir
 * bazı makine öğrenimi algoritmaları eksik velriere işleyemez bu yüzden doldurma gereklidir
