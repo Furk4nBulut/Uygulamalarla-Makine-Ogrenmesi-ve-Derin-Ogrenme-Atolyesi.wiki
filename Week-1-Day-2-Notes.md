@@ -241,3 +241,53 @@ Veri tiplerinin doğrulupunu kontrol etme
       * Z-Score bir değerin ortalamadan kaç sranart sapma uzakrta olduğunu ölçer
       * IQR ( çeyrekler arası aralık) verinin orta yüzde ellisini kapsayan aralık
   * Eleme aykırı değerleri veri setinden çıkarmak
+
+----- araya kaynamış ----
+Veri tutarsızlarının düzeltilmesi
+* Amaç: aynı varlığı temsil eden farklı değerleri birleştirmek veya standartlaştırma
+* Örnekler:
+  * "İstanbul"
+----- araya kaynamış ----
+
+Marjinal aykırı değerlerle başa çıkma
+* Veri setindeki diğer gözlemlerden önemli ölçüde farklı uç değerlerdir
+* Dağılımn kuyruklarında yer alırlar
+* Neden önemlidir?
+  * istatistiksel analizleri etkileyebilir ( ortlama,standart sapma).
+  * Model performansını bozabilir
+  * Yanlış sonuçlara yol açabilir
+
+Aykırı değerleri tespit etme görselleştirme yöntemleri
+* Kutu grafikleri ( sns.boxplot() ): verini dağılımını çeyrekliler medyan ve aykuru değerler cinsinden gösterir.
+* Histogramlar ( sns.histplot() ): verinin dağılımını frekans tabanlı gösterir.
+* Saçılım grafikleri ( sns.scatterplot() ): iki değişken arasındaki ilişkiyi gösterir ve aykırı değerleri görsel olarak ortaya çıkarabilir.
+
+Aykırı değerleri tespit etme - istatiskler yöntemler
+* Z-Score: bir değerin ortalamadan kaç standart sapma uzaklıkta olduğunu ölçer.
+  * Z-Score = (x - ortalama) / standart sapma
+  * Genellikle Z-Score > 3 veya Z-Score < -3 olan değerler aykırı olarak kabul edilir.
+* IQR (Çeyrekler Arası Aralık): verinin orta yüzde ellisini kapsayan aralık
+  * Q1: 1. çeyrek ( %25)
+  * Q3: 3. çeyrek ( %75)
+  * IQR = Q3 - Q1
+  * Aykırı değerler: Q1 - 1.5 * IQR ve Q3 + 1.5 * IQR dışındaki değerlerdir.
+
+Aykırı değerleri tespit etme - Aykırı değerleri dönüştürme veya budama
+* Dönüştürme:
+  * Log dönüşümü: Sağa çarpık veriler daha simetrij hale getirerek aykırı değerlerin etkisini azalabilir
+    * Formül: y = log(X)
+  * Karekök Dönüşümü: Log dönüşümüne benzer şekilde sağa çarpıklığı azalbilir
+    * Formül: y = kökx
+* Budama: 
+  * Winsorizing aykırı değeleri beliri bir aralıktaki en yakın değerlere değişitmre
+    * Formül: if x < Q1 - 1.5 * IQR: x = Q1 - 1.5 * IQR
+* Trimming: Aykırı değerleri veri setinden çıkarmak
+  * Formül: if x < Q1 - 1.5 * IQR or x > Q3 + 1.5 * IQR: drop x
+  
+Aykırı değerleri tespit etme - Robust istatiskler yöntemler kullanma
+* aykırı değerlere karşı daha dayanıklı olan istatiksel yöntemleri tercih etme
+* örnekler: ortalama yerine medtan kullanma: medyan aykırı değerlrden daha az etkilenir
+* standart sapma yerine iqr kullanma iqr aykırı değerlenden daha az etkilenir
+* Robust ölçeklendirme yöntemleri ( RobustScaler ) kullanma
+
+
