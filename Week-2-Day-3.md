@@ -83,3 +83,6 @@ Regresyon Analizi - Karışıklık Terimleri
 
 Diğer Sınıflandırma Algoritmaları ile İlişki Analizi (Eğer Gerekirse)
 * Lojistik regresyon dışında diğer sınıflandırma algoritmaları (örneğin karar ağaçları, destek vektör makineleri) kullanılarak da değişkenler arasındaki ilişkiler incelenebilir.
+
+
+# Models
