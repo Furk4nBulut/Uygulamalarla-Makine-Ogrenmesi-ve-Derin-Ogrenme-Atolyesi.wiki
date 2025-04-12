@@ -286,8 +286,8 @@ ROC ( Receiver operator charactreistic curve) AUC ( Area under the curve )
 
 
 
-Makine öğrenmesi sınıflandırma algoritmaları  
-İçindekiler:  
+# Makine öğrenmesi sınıflandırma algoritmaları  
+## İçindekiler:  
 * KNN  
 * Decision Tree  
 * Random Forest  
