@@ -32,7 +32,7 @@
 
 ---
 
-#### Regresyon Temel Kavramlar
+#### Temel Kavramlar
 * **Yapısal Veri**: Düzenli aralıklarla veya belirli bir formatta toplanan veriler.  
   * Örnek: Anket sonuçları, satış verileri.  
 * **Zaman Serisi Verisi**: Zaman içinde belirli aralıklarla toplanan veri.  
@@ -42,33 +42,35 @@
 
 ---
 
-### R^2 (Determination coefficient)
-* Açıklama: R², modelin bağımlı değişkendeki varyansın ne kadarını açıkladığını gösterir. 0 ile 1 arasında bir değerdir; 1 modelin bağımlı değişkendeki tüm varyasyonunu açıkladığını, 0 ise modelin hiçbir şeyi açıklamadığını gösterir.  
-* Kullanımı: Yüksek R² değeri, modelin veriye iyi uyduğunu ve iyi bir tahmin yapabildiğini gösterir.  
+### R^2 (Determination Coefficient)
+* **Açıklama**: R², modelin bağımlı değişkendeki varyansın ne kadarını açıkladığını gösterir. 0 ile 1 arasında bir değerdir.  
+  * **1**: Model, bağımlı değişkendeki tüm varyasyonu açıklar.  
+  * **0**: Model, bağımlı değişkendeki hiçbir varyasyonu açıklamaz.  
+* **Kullanımı**: Yüksek R² değeri, modelin veriye iyi uyduğunu ve iyi bir tahmin yapabildiğini gösterir.  
 
 ---
 
 ### MSE (Mean Squared Error)
-* Açıklama: MSE, tahmin edilen değerler ile gerçek değerler arasındaki farkların karelerinin ortalamasını alır. Kare alma işlemi pozitif ve negatif hataları aynı şekilde cezalandırır ve büyük hataları daha fazla önemser.  
-* Kullanımı: Daha düşük MSE değerleri, modelin daha doğru tahminler yaptığını gösterir. Ancak MSE'nin ölçüm bağımlı değişkenin birimine bağlı olduğundan, yorumlanması diğer metrikler ile birlikte yapılmalıdır.  
+* **Açıklama**: MSE, tahmin edilen değerler ile gerçek değerler arasındaki farkların karelerinin ortalamasını alır. Kare alma işlemi pozitif ve negatif hataları aynı şekilde cezalandırır ve büyük hataları daha fazla önemser.  
+* **Kullanımı**: Daha düşük MSE değerleri, modelin daha doğru tahminler yaptığını gösterir. Ancak MSE'nin ölçüm bağımlı değişkenin birimine bağlı olduğundan, yorumlanması diğer metrikler ile birlikte yapılmalıdır.  
 
 ---
 
 ### Root Mean Squared Error (RMSE)
-* Açıklama: RMSE, MSE'nin kareköküdür. Gerçek ve tahmin edilen değerler arasındaki farkın ortalama büyüklüğünü verir.  
-* Kullanımı: RMSE, MSE'nin birimiyle aynı birimi kullandığından, modelin tahmin doğruluğunu daha anlaşılır bir şekilde ifade eder.  
+* **Açıklama**: RMSE, MSE'nin kareköküdür. Gerçek ve tahmin edilen değerler arasındaki farkın ortalama büyüklüğünü verir.  
+* **Kullanımı**: RMSE, MSE'nin birimiyle aynı birimi kullandığından, modelin tahmin doğruluğunu daha anlaşılır bir şekilde ifade eder.  
 
 ---
 
 ### Mean Absolute Error (MAE)
-* Açıklama: MAE, tahmin edilen değerler ile gerçek değerler arasındaki farkların mutlak değerlerinin ortalamasıdır.  
-* Kullanımı: MAE, ortalama tahmin hatasını verir ve diğer metriklerle birlikte kullanıldığında modelin genel performansını değerlendirmek için kullanılır.  
+* **Açıklama**: MAE, tahmin edilen değerler ile gerçek değerler arasındaki farkların mutlak değerlerinin ortalamasıdır.  
+* **Kullanımı**: MAE, ortalama tahmin hatasını verir ve diğer metriklerle birlikte kullanıldığında modelin genel performansını değerlendirmek için kullanılır.  
 
 ---
 
 ### Adjusted R^2
-* Açıklama: Adjusted R², R²'yi düzeltilmiş bir şekilde ifade eder ve modeldeki bağımsız değişken sayısını da dikkate alır. Modeldeki gereksiz değişkenlerin etkisini azaltmak için kullanılır.  
-* Kullanımı: Bağımsız değişken sayısı arttıkça R² değeri de artabilir. Bu nedenle Adjusted R² daha güvenilir bir performans ölçütü olarak kabul edilir.  
+* **Açıklama**: Adjusted R², R²'yi düzeltilmiş bir şekilde ifade eder ve modeldeki bağımsız değişken sayısını da dikkate alır. Modeldeki gereksiz değişkenlerin etkisini azaltmak için kullanılır.  
+* **Kullanımı**: Bağımsız değişken sayısı arttıkça R² değeri de artabilir. Bu nedenle Adjusted R² daha güvenilir bir performans ölçütü olarak kabul edilir.  
 
 ---
 
@@ -82,3 +84,20 @@
 | Adjusted R^2  | R^2'yi düzeltilmiş bir şekilde ifade eder ve modeldeki bağımsız değişken sayısını dikkate alır. | Modeldeki gereksiz değişkenlerin etkisini azaltmak için kullanılır.                         |
 
 ---
+
+### Multiple Linear Regression (Çoklu Lineer Regresyon)
+* Y = \(\beta_0 + \beta_1 \cdot x_1 + \beta_2 \cdot x_2 + ... + \beta_n \cdot x_n + e\)
+* **y**: Bağımlı değişken (tahmin etmek istediğimiz değişken).  
+* **β₀**: Sabit terim (kesişim noktası).  
+* **β₁, β₂, ...**: Regresyon katsayıları (bağımsız değişkenlerin bağımlı değişken üzerindeki etkisini gösterir).  
+* **x₁, x₂, ...**: Bağımsız değişkenler (tahmin etmek için kullandığımız değişkenler).  
+* **e**: Hata terimi (modelin açıklayamadığı varyasyonu temsil eder).  
+
+---
+
+### Neden Çoklu Doğrusal Regresyon?
+* **Karmaşık ilişkilerin analizi**: Birden fazla değişken arasındaki karmaşık ilişkileri modelleyerek daha iyi tahminler yapmamızı sağlar.  
+* **Varyansın açıklanması**: Bağımlı değişkendeki varyansın büyük bir kısmını açıklayarak daha iyi bir model oluşturmanıza yardımcı olur.  
+* **Karar verme**: Elde edilen sonuçlar sayesinde daha iyi kararlar vermemizi sağlar.  
+* **Özetle**: Çoklu doğrusal regresyon, birden fazla bağımsız değişkenin bir bağımlı değişken üzerindeki etkisini anlamak ve tahmin yapmak için kullanılır. Bu sayede karmaşık ilişkileri modelleyerek daha iyi tahminler yapabiliriz.
+
