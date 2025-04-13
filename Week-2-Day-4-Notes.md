@@ -85,7 +85,7 @@
 
 ---
 
-## Multiple Linear Regression (Çoklu Lineer Regresyon)
+### Multiple Linear Regression (Çoklu Lineer Regresyon)
 * Y = \(\beta_0 + \beta_1 \cdot x_1 + \beta_2 \cdot x_2 + ... + \beta_n \cdot x_n + e\)
 * **y**: Bağımlı değişken (tahmin etmek istediğimiz değişken).  
 * **β₀**: Sabit terim (kesişim noktası).  
@@ -100,4 +100,59 @@
 * **Varyansın açıklanması**: Bağımlı değişkendeki varyansın büyük bir kısmını açıklayarak daha iyi bir model oluşturmanıza yardımcı olur.  
 * **Karar verme**: Elde edilen sonuçlar sayesinde daha iyi kararlar vermemizi sağlar.  
 * **Özetle**: Çoklu doğrusal regresyon, birden fazla bağımsız değişkenin bir bağımlı değişken üzerindeki etkisini anlamak ve tahmin yapmak için kullanılır. Bu sayede karmaşık ilişkileri modelleyerek daha iyi tahminler yapabiliriz.
+
+---
+
+### Diğer Regresyon Türleri
+| Regresyon Türü         | Açıklama                                                                                     | Kullanım                                                                                     | Avantajları                                                                                 | Dezavantajları                                                                                 |
+|------------------------|----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| Lineer Regresyon       | Bağımlı değişken ile bağımsız değişkenler arasındaki doğrusal ilişkiyi modelleme.            | Basit ilişkilerin analizi ve tahmin yapma.                                                 | Kolay anlaşılır, hızlı hesaplama, düşük hesaplama maliyeti.                                 | Sadece doğrusal ilişkileri modelleyebilir, çoklu doğrusal bağlantı sorunları.                   |
+| Çoklu Lineer Regresyon | Birden fazla bağımsız değişkenin etkisini modelleme.                                         | Karmaşık ilişkilerin analizi ve tahmin yapma.                                               | Daha fazla değişken ile daha iyi tahminler yapma imkanı.                                     | Çoklu doğrusal bağlantı sorunları, modelin karmaşıklığı.                                        |
+
+---
+
+### Ridge Regresyon
+* Çoklu doğrusal regresyon modellerinde overfitting sorununu çözmek ve modelin genelleme yeteneğini artırmak için kullanılan bir düzenleme yöntemidir.
+
+---
+
+### Lasso Regresyon
+* İstatistik ve makine öğrenimi alanında sıklıkla kullanılır.
+* Özellikle çoklu doğrusal bağlantı sorunlarını çözmek ve değişken seçimi yapmak için kullanılır.
+
+---
+
+### Ridge vs Lasso Regresyon
+| Özellik                | Ridge Regresyon                                                                 | Lasso Regresyon                                                                 | Elastic Net Regresyon                                                              |
+|-----------------------|---------------------------------------------------------------------------------|---------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| Amaç                  | Çoklu doğrusal bağlantı sorununu çözmek ve modelin genelleme yeteneğini artırmak. | Değişken seçimi yaparak modelin karmaşıklığını azaltmak.                          | Ridge ve Lasso regresyonlarının birleşimi, her iki yöntemin avantajlarını bir araya getirir. |
+
+---
+
+### Elastic Net Regresyon
+* Ridge ve Lasso regresyonlarının en iyi özelliklerini bir araya getiren hibrit bir düzenleme yöntemidir.
+* Hem değişken seçimi yapma yeteneği (Lasso) hem de çoklu doğrusal bağlantı sorununa dayanıklılık (Ridge) avantajlarını sunar.
+* Esneklik: Elastic Net iki farklı düzenleme parametresine sahiptir.
+* Çoklu doğrusal bağlantı: Korelasyonu yüksek olan değişkenlerin olduğu durumlarda Elastic Net, Lasso gibi değişken seçimi yaparak bu sorunu çözer.
+
+---
+
+### Random Forest Regresyonu
+* Karar ağaçlarının gücünü birleştirerek güçlü ve esnek bir tahmin modeli sunar.
+* Yüksek doğruluk, overfitting'i önleme ve farklı veri türlerini yönetme gibi özellikleri sayesinde birçok alanda yaygın olarak kullanılır.
+* Önemli değişkenlerin belirlenmesi, eksik veri ile başa çıkma gibi avantajlar sunar.
+
+---
+
+### Polinom Regresyon
+* **Doğrusal olmayan ilişkiler**: Doğrusal regresyonun doğrusal ilişkileri modelleyemediği durumlarda kullanılır.
+* **Eğrisel modelleme**: Veri noktalarına daha iyi uyum sağlamak için eğrisel bir model oluşturur.
+* **Polinom denklemi**: \(Y = β₀ + β₁x + β₂x² + ... + βₙxⁿ\) şeklinde ifade edilir. Burada \(n\), polinom derecesidir.
+* **Derecenin önemi**: Derecenin artmasıyla modelin karmaşıklığı artar. Çok yüksek dereceler overfitting'e neden olabilir.
+* **Kullanım alanları**: Zaman serisi analizi, finans, makine öğrenmesi, doğal bilimler gibi birçok alanda kullanılır.
+* **Avantajları**: Doğrusal olmayan ilişkileri modelleyebilir, esnek bir modeldir.
+* **Dezavantajları**: Overfitting'e eğilimlidir, yüksek dereceli polinomlar yorumlanması zordur.
+
+
+
 
