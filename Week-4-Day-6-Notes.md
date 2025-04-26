@@ -313,3 +313,309 @@
   - Eğer hata yapan örnek kalmazsa veya maksimum epoch sayısına ulaşılırsa durulur.
 * **7. Modelin Eğitimi Tamamlanır**  
   - Eğitim bittiğinde perceptron, verilen verileri doğru şekilde sınıflandırmayı öğrenmiş olur.
+
+
+# Çok Katmanlı Yapay Sinir Ağları
+* tek katmanlı yapay sinitr ağları lineer problemlerde etkili çözümler sunabilmektedir
+* ancak lineer olamayam pronlemdeler vea daha karmaşk problemlerlerde sıkıntı yaşanabilir
+* Bu tip durumlarda giriş ve çıkış arasına gizli katmanlar ilave edilebilir.
+
+# Hata fonkisyonu ( loss function )
+* hata fonksiyonu modelin tahmin ettiği değer ile gerçek değer arasındaki farkı ölçen bir fonksiyondur
+* yapay sinir ağı modellerinin veri seti üzerindeki basarısını bir ölçüsüdür
+* amaç bu fonksiyon değerini sıfıra yaklaştırmaktır.
+
+## Regression Loss Functions
+* Regression loss functions are used for regression tasks, where the goal is to predict continuous values. The most common regression loss functions include:
+* Mean Squared Error (MSE) , Mean Absolute Error (MAE), Huber Loss, Log-Cosh Loss, Quantile Loss, Poisson Loss, Kullback-Leibler Divergence (KL Divergence), R-squared Loss, and Smooth L1 Loss.
+## Classificatiob Loss Functions
+* Classification loss functions are used for classification tasks, where the goal is to predict discrete classes. The most common classification loss functions include:
+* Binary Cross-Entropy Loss, Categorical Cross-Entropy Loss, Sparse Categorical Cross-Entropy Loss, Hinge Loss, Squared Hinge Loss, Kullback-Leibler Divergence (KL Divergence), Focal Loss, and Categorical Hinge Loss.
+
+### Binary Cross-Entropy Loss
+* Binary Cross-Entropy Loss, ikili sınıflandırma problemlerinde kullanılan bir kayıp fonksiyonudur. Modelin tahmin ettiği olasılık değerleri ile gerçek etiketler arasındaki farkı ölçer. Aşağıdaki formülle tanımlanır:
+
+### Categorical Cross-Entropy Loss
+* Categorical Cross-Entropy Loss, çok sınıflı sınıflandırma problemlerinde kullanılan bir kayıp fonksiyonudur. Modelin tahmin ettiği olasılık dağılımı ile gerçek etiketler arasındaki farkı ölçer. Aşağıdaki formülle tanımlanır:
+* one-hot encoding ile etiketlenmiş veriler için kullanılır. ( görüntü işleme, doğal dil işleme gibi alanlarda yaygın olarak kullanılır. )
+
+### Sparse Categorical Cross-Entropy Loss
+* Sparse Categorical Cross-Entropy Loss, çok sınıflı sınıflandırma problemlerinde kullanılan bir kayıp fonksiyonudur. Ancak, etiketlerin tam sayı olarak temsil edildiği durumlarda kullanılır. Aşağıdaki formülle tanımlanır:
+* etiketlerin label encoding olması gerekmektedir.
+* Multiclass içni kullanılan kayıp fonksiyonudur.
+
+### Hinge Loss / Çok sınıflı destek vektör makineleri
+* Hinge Loss, destek vektör makineleri (SVM) gibi sınıflandırma algoritmalarında kullanılan bir kayıp fonksiyonudur. Modelin tahmin ettiği değer ile gerçek etiketler arasındaki farkı ölçer. Aşağıdaki formülle tanımlanır:
+* Hinge Loss, genellikle ikili sınıflandırma problemlerinde kullanılır. Ancak, çok sınıflı sınıflandırma problemlerinde de kullanılabilir.
+
+### Squared Hinge Loss
+* Squared Hinge Loss, Hinge Loss'un karelenmiş versiyonudur. Modelin tahmin ettiği değer ile gerçek etiketler arasındaki farkı ölçer. Aşağıdaki formülle tanımlanır:
+* Squared Hinge Loss, genellikle ikili sınıflandırma problemlerinde kullanılır. Ancak, çok sınıflı sınıflandırma problemlerinde de kullanılabilir.
+
+### Focal Loss ( odak kaybı )
+* Focal Loss, dengesiz veri setlerinde kullanılan bir kayıp fonksiyonudur. Modelin tahmin ettiği değer ile gerçek etiketler arasındaki farkı ölçer. Aşağıdaki formülle tanımlanır:
+* Focal Loss, genellikle ikili sınıflandırma problemlerinde kullanılır. Ancak, çok sınıflı sınıflandırma problemlerinde de kullanılabilir.
+* Genelde görüntü işlemede imbalance problemler için kullanılır
+
+| Kayıp Fonksiyonu                 | Kullanım Alanı            | Açıklama                                                           |
+|----------------------------------|---------------------------|--------------------------------------------------------------------|
+| Binary Cross-Entropy             | İkili sınıflandırma       | İkili sınıflandırma problemlerinde kullanılır.                     |
+| Categorical Cross-Entropy        | Çok sınıflı sınıflandırma | Çok sınıflı sınıflandırma problemlerinde kullanılır.               |
+| Sparse Categorical Cross-Entropy | Çok sınıflı sınıflandırma | Etiketlerin tam sayı olarak temsil edildiği durumlarda kullanılır. | 
+| Hinge Loss                       | Destek vektör makineleri  | İkili sınıflandırma problemlerinde kullanılır.                     | 
+| Squared Hinge Loss               | Destek vektör makineleri  | Hinge Loss'un karelenmiş versiyonudur.                             | 
+| Focal Loss                       | Dengesiz veri setleri     | Dengesiz veri setlerinde kullanılır.                               |
+
+
+# Optimizasyhon Algoritmaları
+* burada lsos fonksiyonun minimize etmek için en uygun 'w' ve 'b' değelerini bulmaya çalısıyoruz
+* Gradyan inişi metodu, çok güclü ve çok genel optimizasyon metodudur.
+
+## Gradient Descent ( Gradyan Azalama )
+* gradyan azalma modelinde tastgele seçilmiş olan parametre değerleri ile global minimuma ulaşılmak hedeflenir.
+* Avatantajları:
+  * mimnumun noktaya kararlı bir yakınsama ypar
+  * vektörleşmeyi verimli kullanabişir
+  * hesaplama açısından verimlidir
+* dezavatajları:
+  * lokal minumum a düşebilşir
+  * bütün dataeti kullandığından dolayı yavaş öprenir
+  * sonuç olarak batch gradyan azalma küçük veri setlerinde mükemmel çalısabilmektedir.
+
+## Stochastic Gradient Descent
+* granya azalma gibidir ancak bunda tek bir örnemklem kullanılırç
+* tek seçieln veriyle işlem yapıklıdğı için global min için kararlı değildir
+* rasygeke paranetre katsayıları örnek üzerinde işlem yaptığından local minimaya düşme ihtimali daha düşüktür.
+* avatanjalrı:
+  * büyük veri setlerinde minimuma faha hızlı ulaşır
+  * tek örbek üzerinde çaklıstığından hesaplama olarka hızlı
+  * farklı rtasgele beriler sçerek işlem yağıtğı için ocal minimaya düşme ihtaimli azdır
+* dezavatanları
+  * mimum noktaya kararlı yakınsayama yapmaz
+
+### MiniBatch Gradient Descent
+* gradyan azalma ve stokastik gradyan azalma arasında bir yöntemdir.
+* veri setini küçük parçalara böler ve her bir parçayı kullanarak gradyan azalma uygular.
+* bu sayede hem gradyan azalma kadar kararlı bir yakınsama sağlar hem de stokastik gradyan azalma kadar hızlı çalışır.
+* avantajları:
+  * büyük veri setlerinde etkili bir şekilde çalışır
+  * gradyan azalma kadar kararlı bir yakınsama sağlar
+  * stokastik gradyan azalma kadar hızlı çalışır
+* Dezavantajları:
+  * mini batch boyutunu seçmek zor olabilir
+  * mini batch boyutu çok küçükse gradyan azalma kadar kararlı bir yakınsama sağlam
+  * mini batch boyutu çok büyükse stokastik gradyan azalma kadar hızlı çalışmaz
+### Momentum
+* Stokastik gradyan azalama ile kullanılan popüler bir tekniktir. 
+* Amaç, gradyan azalma sürecini hızlandırmak ve daha kararlı hale getirmektir.
+* Momentum, önceki gradyanların etkisini dikkate alarak güncellemeleri yapar.
+* Bu sayede, gradyan azalma sürecinde "sarsıntıları" azaltır ve daha hızlı bir yakınsama sağlar.
+* Momentum, gradyan azalma algoritmasına eklenen bir terimdir ve genellikle aşağıdaki formülle güncellenir:
+  * v(t) = β * v(t-1) + (1 - β) * g(t)
+  * w(t) = w(t-1) - α * v(t)
+  * burada:
+    * v(t): güncellenmiş gradyan
+    * β: momentum katsayısı (genellikle 0.9)
+    * g(t): mevcut gradyan
+    * α: öğrenme oranı
+    * w(t): güncellenmiş ağırlıklar
+    * w(t-1): önceki ağırlıklar
+    * t: iterasyon sayısı
+    * momentum, önceki gradyanların etkisini dikkate alarak güncellemeleri yapar.
+* avantajları:
+  * gradyan azalma sürecini hızlandırır
+  * daha kararlı bir yakınsama sağlar
+  * lokal minimuma düşme ihtimalini azaltır
+  * daha hızlı bir yakınsama sağlar
+  * daha az iterasyon ile daha iyi sonuçlar elde edilir
+* dezavantajları:
+  * momentum katsayısını seçmek zor olabilir
+  * çok büyük bir momentum katsayısı, gradyan azalma sürecini kararsız hale getirebilir
+  * çok küçük bir momentum katsayısı, gradyan azalma sürecini yavaşlatabilir
+
+## RMSE  Prop
+* RMSE Prop, gradyan azalma algoritmasının bir varyasyonudur.
+* Amaç, gradyan azalma sürecini hızlandırmak ve daha kararlı hale getirmektir.
+* RMSE Prop, her bir ağırlık için ayrı ayrı gradyan hesaplar ve bu gradyanları kullanarak ağırlıkları günceller.
+* Bu sayede, gradyan azalma sürecinde "sarsıntıları" azaltır ve daha hızlı bir yakınsama sağlar.
+* RMSE Prop, gradyan azalma algoritmasına eklenen bir terimdir ve genellikle aşağıdaki formülle güncellenir:
+  * w(t) = w(t-1) - α * (g(t) / √(v(t) + ε))
+* Avantajları:
+  * gradyan azalma sürecini hızlandırır
+  * daha kararlı bir yakınsama sağlar
+  * lokal minimuma düşme ihtimalini azaltır
+  * daha hızlı bir yakınsama sağlar
+  * daha az iterasyon ile daha iyi sonuçlar elde edilir
+* Dezavantajları:
+  * RMSE Prop algoritması, gradyan azalma algoritmasına göre daha karmaşık bir yapıya sahiptir.
+  * Bu nedenle, daha fazla hesaplama gücü gerektirebilir.
+  * RMSE Prop algoritması, gradyan azalma algoritmasına göre daha fazla bellek kullanabilir.
+  * Bu nedenle, büyük veri setlerinde daha fazla bellek gerektirebilir.
+  * RMSE Prop algoritması, gradyan azalma algoritmasına göre daha fazla bellek kullanabilir.
+
+## Uyarlanabikir Gradyan Algoritması ( Adagrad )
+* Adagrad, gradyan azalma algoritmasının bir varyasyonudur.
+* Amaç, gradyan azalma sürecini hızlandırmak ve daha kararlı hale getirmektir.
+* Adagrad, her bir ağırlık için ayrı ayrı gradyan hesaplar ve bu gradyanları kullanarak ağırlıkları günceller.
+* Bu sayede, gradyan azalma sürecinde "sarsıntıları" azaltır ve daha hızlı bir yakınsama sağlar.
+* Adagrad, gradyan azalma algoritmasına eklenen bir terimdir ve genellikle aşağıdaki formülle güncellenir:
+  * w(t) = w(t-1) - α * (g(t) / √(v(t) + ε))
+* NLP ve görüntü işleme gibi alanlarda yaygın olarak kullanılır.
+* Avantajları:
+  * gradyan azalma sürecini hızlandırır
+  * daha kararlı bir yakınsama sağlar
+  * lokal minimuma düşme ihtimalini azaltır
+  * daha hızlı bir yakınsama sağlar
+  * daha az iterasyon ile daha iyi sonuçlar elde edilir
+* Dezavantajları:
+  * Adagrad algoritması, gradyan azalma algoritmasına göre daha karmaşık bir yapıya sahiptir.
+  * Bu nedenle, daha fazla hesaplama gücü gerektirebilir.
+  * Adagrad algoritması, gradyan azalma algoritmasına göre daha fazla bellek kullanabilir.
+  * Bu nedenle, büyük veri setlerinde daha fazla bellek gerektirebilir.
+  * Adagrad algoritması, gradyan azalma algoritmasına göre daha fazla bellek kullanabilir.
+
+
+
+## Adam Optimizasyon Algoritması
+* Adam, gradyan azalma algoritmasının bir varyasyonudur.
+* Amaç, gradyan azalma sürecini hızlandırmak ve daha kararlı hale getirmektir.
+* Adam, her bir ağırlık için ayrı ayrı gradyan hesaplar ve bu gradyanları kullanarak ağırlıkları günceller.
+* Bu sayede, gradyan azalma sürecinde "sarsıntıları" azaltır ve daha hızlı bir yakınsama sağlar.
+* Momenta ve RMSProp algoritmalarının birleşimidir.
+* Adam, gradyan azalma algoritmasına eklenen bir terimdir ve genellikle aşağıdaki formülle güncellenir:
+  * m(t) = β1 * m(t-1) + (1 - β1) * g(t)
+  * v(t) = β2 * v(t-1) + (1 - β2) * g(t)^2
+  * w(t) = w(t-1) - α * (m(t) / √(v(t) + ε))
+* Avantajları:
+  * gradyan azalma sürecini hızlandırır
+  * daha kararlı bir yakınsama sağlar
+  * lokal minimuma düşme ihtimalini azaltır
+  * daha hızlı bir yakınsama sağlar
+  * daha az iterasyon ile daha iyi sonuçlar elde edilir
+* Dezavantajları:
+  * Adam algoritması, gradyan azalma algoritmasına göre daha karmaşık bir yapıya sahiptir.
+  * Bu nedenle, daha fazla hesaplama gücü gerektirebilir.
+  * Adam algoritması, gradyan azalma algoritmasına göre daha fazla bellek kullanabilir.
+  * Bu nedenle, büyük veri setlerinde daha fazla bellek gerektirebilir.
+  * Adam algoritması, gradyan azalma algoritmasına göre daha fazla bellek kullanabilir.
+
+## Adadelta
+* Adadelta, gradyan azalma algoritmasının bir varyasyonudur.
+* Amaç, gradyan azalma sürecini hızlandırmak ve daha kararlı hale getirmektir.
+* Adadelta, her bir ağırlık için ayrı ayrı gradyan hesaplar ve bu gradyanları kullanarak ağırlıkları günceller.
+* Bu sayede, gradyan azalma sürecinde "sarsıntıları" azaltır ve daha hızlı bir yakınsama sağlar.
+* Adadelta, gradyan azalma algoritmasına eklenen bir terimdir ve genellikle aşağıdaki formülle güncellenir:
+  * w(t) = w(t-1) - α * (g(t) / √(v(t) + ε))
+
+## Cordinate Descent
+* gradyan azalma ile benzerlik gösterir
+* ancak burada her bir parametre için ayrı ayrı gradyan hesaplanır
+* her bir parametre için gradyan hesaplanır ve o parametre güncellenir
+* bu işlem tüm parametreler için tekrarlanır
+* bu yöntem genellikle yüksek boyutlu veri setlerinde kullanılır
+* avantajları:
+  * yüksek boyutlu veri setlerinde etkili bir şekilde çalışır
+  * gradyan azalma kadar kararlı bir yakınsama sağlar
+  * hesaplama açısından verimlidir
+  * her bir parametre için ayrı ayrı gradyan hesaplandığı için daha az bellek kullanır
+* dezavantajları:
+  * lokal minimuma düşme ihtimali vardır
+  * gradyan azalma kadar hızlı çalışmaz
+  * her bir parametre için ayrı ayrı gradyan hesaplandığı için daha fazla işlem süresi alabilir
+
+| Optimizasyon Yöntemi        | Açıklama                                           | Avantajları                                                  | Dezavantajları                            |
+|-----------------------------|----------------------------------------------------|--------------------------------------------------------------|-------------------------------------------|
+| Gradient Descent            | Tüm veri setini kullanarak gradyan hesaplar.       | Kararlı yakınsama sağlar.                                    | Büyük veri setlerinde yavaş çalışır.      |
+| Stochastic Gradient Descent | Tek bir örnek kullanarak gradyan hesaplar.         | Hızlı çalışır, lokal minimuma düşme ihtimali azdır.          | Kararlı yakınsama sağlamaz.               |
+| MiniBatch Gradient Descent  | Veri setini küçük parçalara böler.                 | Hızlı çalışır, kararlı yakınsama sağlar.                     | Mini batch boyutunu seçmek zor olabilir.  |
+| Coordinate Descent          | Her bir parametre için ayrı ayrı gradyan hesaplar. | Yüksek boyutlu veri setlerinde etkili çalışır.               | Lokal minimuma düşme ihtimali vardır.     |
+| Momentum                    | Önceki gradyanların etkisini dikkate alır.         | Hızlı yakınsama sağlar, lokal minimuma düşme ihtimali azdır. | Momentum katsayısını seçmek zor olabilir. |
+| RMSE Prop                   | Her bir ağırlık için ayrı ayrı gradyan hesaplar.   | Hızlı yakınsama sağlar, lokal minimuma düşme ihtimali azdır. | Daha fazla hesaplama gücü gerektirebilir. |
+| Adam                        | Her bir ağırlık için ayrı ayrı gradyan hesaplar.   | Hızlı yakınsama sağlar, lokal minimuma düşme ihtimali azdır. | Daha fazla hesaplama gücü gerektirebilir. |
+| Adagrad                     | Her bir ağırlık için ayrı ayrı gradyan hesaplar.   | Hızlı yakınsama sağlar, lokal minimuma düşme ihtimali azdır. | Daha fazla hesaplama gücü gerektirebilir. |
+| Adadelta                    | Her bir ağırlık için ayrı ayrı gradyan hesaplar.   | Hızlı yakınsama sağlar, lokal minimuma düşme ihtimali azdır. | Daha fazla hesaplama gücü gerektirebilir. |
+| Cordinate Descent           | Her bir parametre için ayrı ayrı gradyan hesaplar. | Yüksek boyutlu veri setlerinde etkili çalışır.               | Lokal minimuma düşme ihtimali vardır.     |
+| ----------------------      | ----------                                         | -------------                                                | ----------------                          |
+
+
+## Karşılaştırma Tablosu
+| Algoritma                   | Yakınsama hızı   | Bellek kullanımı | seyrek veri işleme | yerel min kurtulma   | hiperparametre hassasiyeti   | büyük veri kümeleri | öğrenme oranı   |
+|-----------------------------|------------------|------------------|--------------------|----------------------|------------------------------|---------------------|-----------------|
+| Gradient Descent            | Yavaş            | Yüksek           | Evet               | Evet                 | Düşük                        | Evet                | Düşük           |
+| Stochastic Gradient Descent | Hızlı            | Düşük            | Evet               | Hayır                | Yüksek                       | Hayır               | Yüksek          |
+| MiniBatch Gradient Descent  | Orta             | Orta             | Evet               | Hayır                | Orta                         | Evet                | Orta            |
+| Coordinate Descent          | Orta             | Düşük            | Hayır              | Evet                 | Orta                         | Evet                | Orta            |
+| Momentum                    | Hızlı            | Düşük            | Evet               | Hayır                | Yüksek                       | Hayır               | Yüksek          |
+| RMSE Prop                   | Hızlı            | Düşük            | Evet               | Hayır                | Yüksek                       | Hayır               | Yüksek          |
+| Adam                        | Hızlı            | Düşük            | Evet               | Hayır                | Yüksek                       | Hayır               | Yüksek          |
+| Adagrad                     | Hızlı            | Düşük            | Evet               | Hayır                | Yüksek                       | Hayır               | Yüksek          |
+| Adadelta                    | Hızlı            | Düşük            | Evet               | Hayır                | Yüksek                       | Hayır               | Yüksek          |
+
+
+# Öğrenme Oranı Nedir?
+* Öğrenme oranı, makine mğrenmesi algoritmalarında özellikle gradyan tabanlı optimizasyon algoritmalarında kiritk bir hiperparametredir.
+  * Adım büyüklüğü kontrolü: Modelin parametrelerini ( örneğin, ağırlıklarını ve biaslarını ) her güncelleme adımında ne kadar değiştireceğimibelirler.
+  * Gradyan Tepki,: Kayıp fonksiyonun gradyanına göre modelin ne kadar hızlı veya yavaş bir şeilde en iyi çözüme (öimiöıö kayıp ) doğru ilerleyeceği etkiler.
+  * Küçük Değerler: küçük bir öğrenme oranu, modelin çok yavaş ve küçük aıdmlarla optimuma doğru ilerlemesine neden olur. Bu kararlılığı artrabilir ancak yakınsamayı yaaşlatabili ve çok sayıda iterasyn gerektirebilir.
+  * Büyük değerler: modelin optimum noktasının üzerinden atlamasına veya kararsız bir şekiklde salınmasına yol açabikir. Bu hızlı başlangıc sağlayabikir ancak en iyi çözüme ulaşmayı engelleyebilir
+  * hiperparametre ayarı: deneme yanılma veya otomatik yönltemlerle blulur. Model performansı üzerinde hassas nit etkiye sahiptir
+  * Algoritma bağımlılığı: Farklı algoritamalr adaptif oalrka ayaralyanilir.
+
+## Öğrenme oranı azalması ( Learning Rate Delay )
+* Learning rate delay (öğrenme oranı azaltma), makine öğrenmesi ve derin öğrenme modellerinin eğitim sürecinde kullanılan bir tekniktir.
+* Amaç: Öğrenme oranını zamanla azaltarak modelin daha iyi bir şekilde öğrenmesini sağlamak.
+* Yöntemler:
+  * Sabit oran: Öğrenme oranını sabit bir oranda azaltma.
+  * Çarpanla azaltma: Öğrenme oranını belirli bir çarpanla azaltma.
+  * Zaman tabanlı azaltma: Öğrenme oranını zamanla azaltma.
+  * Erken durdurma: Modelin performansı belirli bir eşiğin altına düştüğünde öğrenme oranını azaltma.
+
+## Dropout
+* Dropout, derin öğrenme modellerinde aşırı öğrenmeyi (overfitting) önlemek için kullanılan bir tekniktir.
+* Amaç, modelin genel performansını artırmak ve daha iyi genelleme yapabilmesini sağlamaktır.
+* Dropout, eğitim sırasında rastgele olarak bazı nöronları "kapatarak" (drop) modelin daha sağlam hale gelmesini sağlar.
+* Bu sayede, modelin belirli nöronlara aşırı bağımlı hale gelmesini önler.
+* Dropout, genellikle aşağıdaki adımlarla uygulanır:
+  * Eğitim sırasında, her bir nöronun belirli bir olasılıkla kapatılması (dropout oranı).
+  * Kapatılan nöronlar, modelin güncellenmesi sırasında dikkate alınmaz.
+  * Test sırasında, tüm nöronlar kullanılır ve dropout oranı ile çarpılır.
+* Dropout oranı genellikle 0.2 ile 0.5 arasında bir değere ayarlanır.
+* Dropout, derin öğrenme modellerinde yaygın olarak kullanılan bir tekniktir ve genellikle CNN (Convolutional Neural Network) ve RNN (Recurrent Neural Network) gibi modellerde kullanılır.
+
+## Batch Normalization
+* Batch Normalization, derin öğrenme modellerinde eğitim sürecini hızlandırmak ve daha kararlı hale getirmek için kullanılan bir tekniktir.
+* Amaç, her bir katmanın giriş verilerini normalize ederek modelin daha hızlı ve kararlı bir şekilde öğrenmesini sağlamaktır.
+* Batch Normalization, genellikle aşağıdaki adımlarla uygulanır:
+  * Her bir mini batch için giriş verilerinin ortalamasını ve standart sapmasını hesaplama.
+  * Giriş verilerini normalize etme (ortalama ve standart sapma ile bölme).
+  * Normalize edilmiş verilere bir ölçekleme (scaling) ve kaydırma (shifting) işlemi uygulama.
+* Eğitim sırasında, her bir mini batch için ortalama ve standart sapma değerleri güncellenir.
+* Katman Girişlerini Normalleştirme, iç kovaryans kaymasıı azaltma.
+* Daha hızlı yakınsama sağlar.
+* Modelin genelliliği daha sağlam olur.
+
+## Activity Regularization (Aktivite Düzenlileştirme)
+
+* **Katman Çıktılarını Hedefleme:**  
+  Activity regularization, sinir ağı içindeki katmanların aktivasyon (çıkış) değerlerini belirli bir düzeyde tutmayı amaçlayan bir düzenlileştirme yöntemidir.  
+  Aşırı büyük aktivasyonlar modeli karmaşıklaştırabilir ve aşırı öğrenmeye (overfitting) neden olabilir. Bu yüzden aktivasyonların büyüklüğü kontrol altında tutulur.
+
+* **L1 ve L2 Normları Uygulama:**  
+  Aktivasyonların büyüklüğünü kontrol etmek için genellikle L1 ve L2 normları kullanılır:
+
+  * **L1 Aktivite Düzenlileştirme (L1 Activity Regularization):**  
+    - Aktivasyon değerlerinin mutlak değerlerinin toplamı minimize edilmeye çalışılır.  
+    - Aktivasyonların sıfıra yakın olmasını teşvik eder.  
+    - Daha seyrek (sparse) bir aktivasyon yapısı oluşturur, böylece sadece gerekli nöronlar aktif kalır.
+
+  * **L2 Aktivite Düzenlileştirme (L2 Activity Regularization):**  
+    - Aktivasyon değerlerinin karelerinin toplamı minimize edilir.  
+    - Aktivasyonları çok büyümekten alıkoyar ama tamamen sıfıra zorlamaz.  
+    - Aktivasyonların dengeli ve yumuşak kalmasını sağlar.
+
+* **Özellik Seçimi Benzeri Bir Etki:**  
+  - L1 düzenlileştirme, bazı nöronların aktivasyonunu tamamen sıfırlayarak, ağın yalnızca en önemli nöronları kullanmasını sağlar.  
+  - Bu, adeta bir **özellik seçimi** (feature selection) gibi çalışır:  
+    gereksiz nöronları devre dışı bırakır ve modelin daha sade, daha anlamlı bir yapı öğrenmesine yardımcı olur.
+  - Özellikle veri setinde çok fazla gürültü (noise) veya gereksiz bilgi varsa, bu yöntem genel doğruluk üzerinde olumlu etkiler yaratabilir.
+
