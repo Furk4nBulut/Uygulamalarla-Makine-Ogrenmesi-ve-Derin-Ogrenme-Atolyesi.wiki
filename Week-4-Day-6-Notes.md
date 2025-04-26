@@ -17,12 +17,12 @@
 * Akson : nöronların diğer nöronlara sinyalleri iletmek için kullandığı uzantılardır
 * Sinir hücreleri birbirleriyle sinaps adı verilen bağlantılarla iletişim kurar
 
-### Heb Öğrenme Kuralı (1949)
+# Heb Öğrenme Kuralı (1949)
 * en eski ve basit öğrenme kuralıdır.
 * eğer birbirine bağlu iki nöron aynı anda aynı iaşrete sahispope bu nöronlar arasındaki aplrık dğeri artılır.
 * eğer birbirine bağlı iki nöron aynı anda farklı işaretlere sahipse bu nöronlar arasındaki bağlantı değeri azalır.
 
-#### Heb Öğrenme Kuralı için eğitim algoritması
+## Heb Öğrenme Kuralı için eğitim algoritması
 * Adım 1: Ağırlıkların başlatılması
   * Ağırlıklar genellikle rastgele değerlerle başlatılır.
 * Adım 2: Girdi ve Çıkışların Belirlenmesi
@@ -44,7 +44,7 @@
 
 
 
-### Perceptron Modeli
+# Perceptron Modeli
 * Treshold logic unit modeli öğrenmeye elverişli değildi
 * 1949 yılında doanld hebb biyolojik noronlar hakkında bir görüş ortaya attı
 * hebb e göre aynı sinap iki noron aynı anda etkinleştirilse bağ güçlenir ve öğrenme kolaylaşltırıldı
@@ -281,15 +281,15 @@
 
 ---
 
-#### Perceptron Öğrenme Kuramı
+## Perceptron Öğrenme Kuramı
 * petceptron öğrenme lagoritmasnın amaco poizitif girdileri ve negatif girrdileri doğru sınıflandırabilen bir karar sınırı oluşturmaktır.
 
-#### Perceptron Öğrenme Kuramında kullanılan parametreler
+## Perceptron Öğrenme Kuramında kullanılan parametreler
 * Bias: çıktı değerini kontrol edebilmeyi sağlayan sabit dğerdir. bütün girdiler sufur olduğunda sürecin hala devam edebilmesini de sğalar
 * bias değeri aktivasyon fonksiyonunu sağa veya sola ötelenmesini shift sağlar
 * learning rate öğrenme oranıu olarka bilinir daha sonra ayrıntıları ile anlatılacak.
 
-#### Perceptron Öğrenme Algoritması
+## Perceptron Öğrenme Algoritması
 * **1. Başlatma**  
   - Ağırlıklar (w) ve bias (b) küçük rastgele değerlerle veya sıfırla başlatılır.
 * **2. Girdi Seçimi**  
