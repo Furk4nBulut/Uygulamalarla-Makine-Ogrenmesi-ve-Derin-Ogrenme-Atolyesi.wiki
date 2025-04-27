@@ -50,3 +50,73 @@ geri besemeli olarka ağırlıkları geriye doğrı giderek değiştirlme yönet
 
 # Convolution ( Evrişim ) Nedir?
 * matematikte ve özellike fonksiyonel analizde konvolüsyon ya da evrişim bir fonksiyon şeklinin başka fonksiyon tarafından nasıl modifiye edildiğini göster  bir integral işlemdir. bi f ile fonksiyonun konvolüsoynu .(f*g) ile gösteririz.
+* Convolution * ile ifade edilir.
+
+## Kernel and Filter
+* görüntü işlemede kerneller convolution blur işlemi edge işlemleri ve keskinleştirme gibi işlemler için kullanılan matrislerdir.
+* Genellikle 3x3, 5x5, 7x7 gibi matrisler şeklinde kullanılır.
+
+# Convolutional Neural Network ( CNN ) Nedir?
+* Convolutional Neural Network (CNN) bir tür derin öğrenme mimarisidir.
+* genellikle örüntü işleme işlemlerinde kullanul bir ferin öğrenme modelimidr
+* konvolüsyon evrişim katmanları ile çalışır.
+
+## Genel CNN Mimarisi
+* CNN mimarisi genellikle aşağıdaki katmanları içerir:
+  * Giriş Katmanı: Görüntü verisinin alındığı katmandır.
+  * Konvolüsyon Katmanı: Görüntü üzerinde konvolüsyon işlemi yaparak özellik haritaları oluşturur.
+  * Aktivasyon Katmanı: Genellikle ReLU (Rectified Linear Unit) gibi aktivasyon fonksiyonları kullanılır.
+  * Havuzlama Katmanı: Özellik haritalarını boyutlandırmak ve önemli bilgileri korumak için kullanılır.
+  * Tam Bağlantılı Katman: Sonuçları sınıflandırmak için kullanılır.
+  * Çıkış Katmanı: Son sınıflandırma sonuçlarını verir.
+
+### Genel CNN Mimarisi ( Instructor notes )
+* Convolution Layer - özellik çıkarma için kullanılır
+* non-linearity - sisteme doğrusal olmayanlığın tanıtılması için kullanılır. aktivasyon fonksiyonları kullanılır
+* pooling (downsampling) layer - ağırlık sayısını azaltır ve uygunluğu kontrol edr
+* flattening layer - klasik sinir ağı için veirleri hazrlar. matris alır ve vektöre çevirir
+* fully connected layer - sınıflandırmada kullanılan standart sinir ağı
+
+## Convolution Layer
+* konvolüsyon katmanı, görüntü üzerinde kaydırılan bir filtre (kernel) kullanarak özellik haritaları oluşturur.
+* görüntüye ayırt edici özellikler çıkarabilmek için filtrefeer uygulanır
+* bu filtreleri uygulanken matris çarpımı yerine matematikteki evrişim convolution işlemi uygulanır
+* uygulnan filtrenin sonuna ortaya çıkar tabloya Feature map adı verilir
+* CNN'in temel yapı taşını oluşturur.
+
+## Non-linearity ( Aktivasyon Fonksiyonları )
+* bu katman aktivasyon aktmanı olarak tanımlanır
+* hyapay sinir ağlarında kullanılan tanh sigmiod relu vb birçok aktivason fonksiyonaları bu katmanda kullanılmaktadır
+* önceki yıllarda tanh ve sigmoid kullanısalda günümüzse relu ve türevleri kullanılmaktadır
+* bunun en büyük sebeibi relu nun performans olarak diğer aktivasyon fonksiyonlarında daha hızlı çalışmasıdırç
+* Relu Fonksiyonu: f(x) = max(0, x)
+
+## Pooling Layer - Havuzlama Katmanı
+* havuzlama katmanı, özellik haritalarını boyutlandırmak ve önemli bilgileri korumak için kullanılır.
+* Convolution layerdan sonra sıkla eklenen bir katmandır
+* amacı vonvolution layerden sonra oluşan tabloyu özgün bir şekilde minimize etkmektedir
+* yani gerkesiz özellikler yok sayılır ve işlem gücünden tasarıf sağlanır
+* en çok kullanılan pooling max pooling dir
+* max pooling belirlenen sizeleradki matrislere denk gelen kısımlardaki en büyük sayıyı bulup başka bir tabloya işlemektedir
+* max pooling dışında average pooling ve min pooling gibi havuzlama türleri de vardır
+
+## Flattening Layer - Düzleştirme Katmanı
+* matris in vektörleştirildiği yani düzleştirildiği katmandır
+* bu katmanın görevi sonraki katmanda olan fully connect yapay sinir ağına işleyebbilecğei veriler oluşturmakır
+* yapay sinir ağı yapısı gereği tek boyutlu dizlilerle yani vektörlerle çalısır
+* bu katman matris olarak glen veriler düzleştirerek vektör haline getirip bir sobraki katmana hazır hale getirir.
+
+## Fully Connected Layer - Tam Bağlantılı Katman
+* mimarinin son bölümüdür
+* bu bölüm klasik yapay sinir ağında oluşmuştur
+* en son layer ı vcalssification yapılan kısmdır
+* dropout ve batch normalization fully connect layer da uygulanmaktadır
+* genellikle son aşamasında aktivasyon fonkisyonu olarak softmax uygulanmaktadır.
+
+## Dropout
+* bazrn fully connect bölümü moldei overfitting olmaya zorlar
+* bunu önüne geçemk için bazı bağlantıarın unutuup ağın yeibden eğitilmesi gerekbilir
+* dropput ile bazı bağklantılar silinir ve fully connect özelliği kaldırılır
+* bu tip durumlarda dropout kullanılır
+* fine tning için 0.5 ten başlayarak yaval yaval değer azakktılabilir
+* sistem stabil olduğunda değer azaltması durdurulur.
