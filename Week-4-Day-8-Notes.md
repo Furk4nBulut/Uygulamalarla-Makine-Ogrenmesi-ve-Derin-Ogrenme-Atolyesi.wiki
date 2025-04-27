@@ -113,10 +113,18 @@ geri besemeli olarka ağırlıkları geriye doğrı giderek değiştirlme yönet
 * dropout ve batch normalization fully connect layer da uygulanmaktadır
 * genellikle son aşamasında aktivasyon fonkisyonu olarak softmax uygulanmaktadır.
 
-## Dropout
+### Dropout
 * bazrn fully connect bölümü moldei overfitting olmaya zorlar
 * bunu önüne geçemk için bazı bağlantıarın unutuup ağın yeibden eğitilmesi gerekbilir
 * dropput ile bazı bağklantılar silinir ve fully connect özelliği kaldırılır
 * bu tip durumlarda dropout kullanılır
 * fine tning için 0.5 ten başlayarak yaval yaval değer azakktılabilir
 * sistem stabil olduğunda değer azaltması durdurulur.
+
+### Batch Normalization
+* batch normalization, her bir katmanın çıktısını normalize ederek ağı daha hızlı ve daha stabil hale getirir.
+* aslında verielr preprocesisng sürecinde normlize edelir
+* ancak conv sürecinde dağılm bozukluğu olabilir bu da eğtiim huzu ve kararlığını etkileyebilir
+* fully connect bölümünde batch normlization işlemi ile veriler yeniden dengeli hale getireileiblir
+* bu işlem sistemin öğrenme hızını ve stabilitesini olumlu yönde etkilemektedir
+* kullanıldığında loss değerlribin düstüğ ügözlemlenmiştir
